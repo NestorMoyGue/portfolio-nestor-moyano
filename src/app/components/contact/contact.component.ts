@@ -11,7 +11,6 @@ import { LanguageService } from '../../services/language.service';
   styleUrl: './contact.component.css'
 })
 export class ContactComponent {
-  email = 'nestormoyanoguevara@gmail.com';
   contactForm: FormGroup;
   isSubmitted = false;
   isLoading = false;
@@ -35,8 +34,7 @@ export class ContactComponent {
     return {
       title: isEs ? 'Contacto' : 'Contact',
       subtitle: isEs ? '¿Tienes un proyecto en mente? Hablemos.' : 'Have a project in mind? Let\'s talk.',
-      direct: isEs ? 'También puedes escribirme a:' : 'You can also reach me at:',
-      linkedin: isEs ? 'O encontrarme en LinkedIn:' : 'Or connect with me on LinkedIn:',
+      linkedin: isEs ? 'También puedes encontrarme en LinkedIn:' : 'You can also find me on LinkedIn:',
       nameLbl: isEs ? 'Nombre *' : 'Name *',
       namePh: isEs ? 'Tu nombre completo' : 'Your full name',
       nameReq: isEs ? 'El nombre es requerido' : 'Name is required',
