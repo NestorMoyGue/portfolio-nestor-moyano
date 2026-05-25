@@ -1,27 +1,48 @@
-# PortolioNestorMoyano
+# Nestor Moyano Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.8.
+Portfolio personal desarrollado con Angular 17 para presentar mi perfil como Full Stack Developer, experiencia profesional, stack principal y canales de contacto.
 
-## Development server
+## Stack
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 17
+- TypeScript
+- CSS
+- Reactive Forms
+- Angular Signals
+- Typed.js
 
-## Code scaffolding
+## Secciones
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Hero principal con presentación y CTA
+- Sobre mí
+- Habilidades
+- Contacto
+- Footer con enlaces profesionales
 
-## Build
+La sección de proyectos quedó fuera de la primera versión pública hasta contar con casos reales listos para mostrar.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Scripts disponibles
 
-## Running unit tests
+```bash
+npm install
+npm start
+npm run build
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Desarrollo local
 
-## Running end-to-end tests
+1. Instalar dependencias con `npm install`
+2. Levantar el entorno con `npm start`
+3. Abrir `http://localhost:4200`
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Build de producción
 
-## Further help
+```bash
+npm run build
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Los archivos compilados se generan en `dist/portolio-nestor-moyano`.
+
+## Objetivo del proyecto
+
+Aunque el sitio es una landing page, fue construido en Angular como ejercicio práctico para aplicar una arquitectura basada en componentes, estado compartido simple con signals y formularios reactivos en un proyecto real de presentación profesional.

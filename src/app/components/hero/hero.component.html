@@ -1,0 +1,37 @@
+<section id="hero" class="hero-container">
+  <div class="hero-bg-glow"></div>
+
+  <div class="hero-content">
+<!--     <div class="hero-badge">
+      <span class="badge-dot"></span>
+      {{ t.available }}
+    </div> -->
+
+    <h1 #typedElement class="hero-title"></h1>
+
+    <p class="hero-subtitle">{{ t.subtitle }}</p>
+
+    <div class="hero-cta">
+      <a href="#about" class="btn-primary">{{ t.ctaAbout }}</a>
+      <a href="#contact" class="btn-secondary">{{ t.ctaContact }}</a>
+      <a
+        href="https://www.linkedin.com/in/nestor-omar-moyano-guevara-0b5377184/"
+        class="btn-secondary"
+        target="_blank"
+        rel="noopener noreferrer">
+        {{ t.ctaLinkedIn }}
+      </a>
+    </div>
+
+    <div class="hero-tech">
+      <span class="tech-badge">Node.js</span>
+      <span class="tech-badge">Angular</span>
+      <span class="tech-badge">TypeScript</span>
+      <span class="tech-badge">SQL Server</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <span></span>
+  </div>
+</section>

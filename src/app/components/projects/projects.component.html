@@ -1,0 +1,49 @@
+<section id="projects" class="projects-container">
+  <div class="section-inner">
+    <h2 class="section-title">{{ t.title }}</h2>
+    <p class="section-subtitle">{{ t.subtitle }}</p>
+
+    <div class="projects-grid">
+
+      <!-- Card 1 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-tag in-progress">{{ t.inProgress }}</span>
+          <i class="fas fa-lock card-lock"></i>
+        </div>
+        <h3>{{ t.p1Title }}</h3>
+        <p>{{ t.p1Desc }}</p>
+        <div class="card-tech">
+          <span>Node.js</span>
+          <span>TypeScript</span>
+          <span>SQL Server</span>
+          <span>JWT</span>
+        </div>
+        <div class="card-progress">
+          <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+          <span>60%</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-tag coming-soon">{{ t.comingSoon }}</span>
+          <i class="fas fa-lock card-lock"></i>
+        </div>
+        <h3>{{ t.p2Title }}</h3>
+        <p>{{ t.p2Desc }}</p>
+        <div class="card-tech">
+          <span>Angular</span>
+          <span>TypeScript</span>
+          <span>CSS3</span>
+        </div>
+        <div class="card-progress">
+          <div class="progress-bar"><div class="progress-fill" style="width: 15%"></div></div>
+          <span>15%</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+<header class="header-container">
+  <a href="#hero" class="logo" (click)="closeMenu()">
+    <span class="logo-initials">NM</span>
+    <span class="logo-text">Néstor Moyano</span>
+  </a>
+
+  <nav
+    id="primary-navigation"
+    class="nav-links"
+    [class.open]="menuOpen()"
+    [attr.aria-label]="langService.lang() === 'es' ? 'Navegación principal' : 'Primary navigation'">
+    <a href="#hero" (click)="closeMenu()">{{ t.home }}</a>
+    <a href="#about" (click)="closeMenu()">{{ t.about }}</a>
+    <a href="#skills" (click)="closeMenu()">{{ t.skills }}</a>
+    <a href="#contact" (click)="closeMenu()">{{ t.contact }}</a>
+  </nav>
+
+  <div class="header-actions">
+    <button type="button" class="lang-toggle" (click)="langService.toggle()" [attr.aria-label]="t.switchLang">
+      <span [class.active]="langService.lang() === 'es'">ES</span>
+      <span class="divider">|</span>
+      <span [class.active]="langService.lang() === 'en'">EN</span>
+    </button>
+    <button
+      type="button"
+      class="hamburger"
+      (click)="toggleMenu()"
+      [class.open]="menuOpen()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-navigation"
+      [attr.aria-label]="menuOpen() ? t.menuOpen : t.menuClosed">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

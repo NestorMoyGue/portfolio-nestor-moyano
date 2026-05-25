@@ -1,0 +1,12 @@
+<section id="skills" class="skills-container">
+  <div class="section-inner">
+    <h2 class="section-title">{{ title }}</h2>
+
+    <div class="skills-strip">
+      <div class="skill-item" *ngFor="let skill of skills">
+        <i [class]="skill.icon"></i>
+        <span class="skill-name">{{ skill.name }}</span>
+      </div>
+    </div>
+  </div>
+</section>

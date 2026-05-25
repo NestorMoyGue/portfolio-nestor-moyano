@@ -1,0 +1,56 @@
+<section id="about" class="about-container">
+  <div class="section-inner">
+    <h2 class="section-title">{{ t.title }}</h2>
+
+    <div class="about-summary">
+      <p>{{ t.summary }}</p>
+    </div>
+
+    <h3 class="subsection-title">{{ t.expTitle }}</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <div>
+              <h4 class="timeline-role">{{ t.expRole }}</h4>
+              <span class="timeline-company">Evotecnia</span>
+            </div>
+            <span class="timeline-date">09/2023 - {{ t.present }}</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li *ngFor="let b of t.bullets">{{ b }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">{{ t.eduTitle }}</h3>
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="edu-info">
+        <h4>Ingeniería en Sistemas de la Información</h4>
+        <span class="edu-institution">Universidad Tecnológica Nacional - UTN</span>
+        <span class="edu-date">02/2020 · Córdoba, Argentina</span>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">{{ t.coursesTitle }}</h3>
+    <div class="courses-grid">
+      <div class="course-card">
+        <i class="fas fa-code"></i>
+        <div>
+          <h4>Desarrollador Web</h4>
+          <span>Gobierno de la Ciudad de Buenos Aires</span>
+        </div>
+      </div>
+      <div class="course-card">
+        <i class="fas fa-laptop-code"></i>
+        <div>
+          <h4>Programación Web Desde Cero</h4>
+          <span>Egg Live</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
