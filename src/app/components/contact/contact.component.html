@@ -1,86 +1,148 @@
 <section id="contact" class="contact-container">
-  <div class="section-inner">
-    <div class="contact-head">
+  <div class="section-inner contact-shell">
+    <div class="contact-panel">
       <h2 class="section-title">{{ t.title }}</h2>
       <p class="contact-subtitle">{{ t.subtitle }}</p>
-      <p class="contact-direct">{{ t.linkedin }}
-        <a href="https://www.linkedin.com/in/nestor-omar-moyano-guevara-0b5377184/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </p>
+
+      <div class="contact-links">
+        <a
+          class="contact-link-card"
+          href="https://www.linkedin.com/in/nestor-omar-moyano-guevara-0b5377184/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn">
+          <span class="contact-link-icon" aria-hidden="true">
+            <i class="fab fa-linkedin-in"></i>
+          </span>
+          <span class="contact-link-copy">
+            <span class="contact-link-title">{{ t.linkedinTitle }}</span>
+            <span class="contact-link-text">{{ t.linkedinCta }}</span>
+          </span>
+        </a>
+
+        <div class="contact-link-card contact-link-card-static">
+          <span class="contact-link-icon" aria-hidden="true">
+            <i class="fas fa-clock"></i>
+          </span>
+          <span class="contact-link-copy">
+            <span class="contact-link-title">{{ t.responseTitle }}</span>
+            <span class="contact-link-text">{{ t.responseMeta }}</span>
+          </span>
+        </div>
+      </div>
     </div>
 
-    <div class="success-banner" *ngIf="submitSuccess" aria-live="polite">{{ t.successMsg }}</div>
+    <div class="contact-form-column">
+      <h3 class="contact-form-title">{{ t.formTitle }}</h3>
 
-    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form" novalidate>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="name">{{ t.nameLbl }}</label>
-          <input
-            type="text"
-            id="name"
-            formControlName="name"
-            [placeholder]="t.namePh"
-            [class.error]="isSubmitted && f['name'].errors"
-            [attr.aria-invalid]="isSubmitted && f['name'].errors ? 'true' : 'false'"
-            [attr.aria-describedby]="isSubmitted && f['name'].errors ? 'name-error' : null">
-          <div class="error-message" *ngIf="isSubmitted && f['name'].errors" id="name-error">
-            <small *ngIf="f['name'].errors?.['required']">{{ t.nameReq }}</small>
-            <small *ngIf="f['name'].errors?.['minlength']">{{ t.nameMin }}</small>
+      <div class="error-banner" *ngIf="submitError" aria-live="polite">{{ t.errorMsg }}</div>
+
+      <div class="success-card" *ngIf="submitSuccess; else contactFormTemplate" aria-live="polite">
+        <div class="success-main">
+          <div class="success-text">
+            <h3 class="success-title">{{ t.successTitle }}</h3>
+            <p class="success-copy">{{ t.successMsg }}</p>
+          </div>
+          <div class="success-icon" aria-hidden="true">
+            <i class="fas fa-circle-check"></i>
           </div>
         </div>
+        <button type="button" class="success-action" (click)="resetFormState()">{{ t.successAction }}</button>
+      </div>
 
-        <div class="form-group">
-          <label for="email">{{ t.emailLbl }}</label>
-          <input
-            type="email"
-            id="email"
-            formControlName="email"
-            [placeholder]="t.emailPh"
-            [class.error]="isSubmitted && f['email'].errors"
-            [attr.aria-invalid]="isSubmitted && f['email'].errors ? 'true' : 'false'"
-            [attr.aria-describedby]="isSubmitted && f['email'].errors ? 'email-error' : null">
-          <div class="error-message" *ngIf="isSubmitted && f['email'].errors" id="email-error">
-            <small *ngIf="f['email'].errors?.['required']">{{ t.emailReq }}</small>
-            <small *ngIf="f['email'].errors?.['email']">{{ t.emailInvalid }}</small>
+      <ng-template #contactFormTemplate>
+        <form
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          class="contact-form"
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          novalidate>
+          <input type="hidden" name="form-name" value="contact">
+
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="bot-field">{{ t.honeypot }}</label>
+            <input id="bot-field" type="text" name="bot-field" formControlName="bot-field" tabindex="-1" autocomplete="off">
           </div>
-        </div>
-      </div>
 
-      <div class="form-group">
-        <label for="subject">{{ t.subjectLbl }}</label>
-        <input
-          type="text"
-          id="subject"
-          formControlName="subject"
-          [placeholder]="t.subjectPh"
-          [class.error]="isSubmitted && f['subject'].errors"
-          [attr.aria-invalid]="isSubmitted && f['subject'].errors ? 'true' : 'false'"
-          [attr.aria-describedby]="isSubmitted && f['subject'].errors ? 'subject-error' : null">
-        <div class="error-message" *ngIf="isSubmitted && f['subject'].errors" id="subject-error">
-          <small *ngIf="f['subject'].errors?.['required']">{{ t.subjectReq }}</small>
-          <small *ngIf="f['subject'].errors?.['minlength']">{{ t.subjectMin }}</small>
-        </div>
-      </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">{{ t.nameLbl }}</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                formControlName="name"
+                [placeholder]="t.namePh"
+                [class.error]="isSubmitted && f['name'].errors"
+                [attr.aria-invalid]="isSubmitted && f['name'].errors ? 'true' : 'false'"
+                [attr.aria-describedby]="isSubmitted && f['name'].errors ? 'name-error' : null">
+              <div class="error-message" *ngIf="isSubmitted && f['name'].errors" id="name-error">
+                <small *ngIf="f['name'].errors?.['required']">{{ t.nameReq }}</small>
+                <small *ngIf="f['name'].errors?.['minlength']">{{ t.nameMin }}</small>
+              </div>
+            </div>
 
-      <div class="form-group">
-        <label for="message">{{ t.messageLbl }}</label>
-        <textarea
-          id="message"
-          formControlName="message"
-          [placeholder]="t.messagePh"
-          rows="5"
-          [class.error]="isSubmitted && f['message'].errors"
-          [attr.aria-invalid]="isSubmitted && f['message'].errors ? 'true' : 'false'"
-          [attr.aria-describedby]="isSubmitted && f['message'].errors ? 'message-error' : null"></textarea>
-        <div class="error-message" *ngIf="isSubmitted && f['message'].errors" id="message-error">
-          <small *ngIf="f['message'].errors?.['required']">{{ t.messageReq }}</small>
-          <small *ngIf="f['message'].errors?.['minlength']">{{ t.messageMin }}</small>
-        </div>
-      </div>
+            <div class="form-group">
+              <label for="email">{{ t.emailLbl }}</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                formControlName="email"
+                [placeholder]="t.emailPh"
+                [class.error]="isSubmitted && f['email'].errors"
+                [attr.aria-invalid]="isSubmitted && f['email'].errors ? 'true' : 'false'"
+                [attr.aria-describedby]="isSubmitted && f['email'].errors ? 'email-error' : null">
+              <div class="error-message" *ngIf="isSubmitted && f['email'].errors" id="email-error">
+                <small *ngIf="f['email'].errors?.['required']">{{ t.emailReq }}</small>
+                <small *ngIf="f['email'].errors?.['email']">{{ t.emailInvalid }}</small>
+              </div>
+            </div>
+          </div>
 
-      <button type="submit" class="submit-btn" [disabled]="isLoading" [attr.aria-busy]="isLoading">
-        <span *ngIf="!isLoading">{{ t.send }}</span>
-        <span *ngIf="isLoading">{{ t.sending }}</span>
-      </button>
-    </form>
+          <div class="form-group">
+            <label for="subject">{{ t.subjectLbl }}</label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              formControlName="subject"
+              [placeholder]="t.subjectPh"
+              [class.error]="isSubmitted && f['subject'].errors"
+              [attr.aria-invalid]="isSubmitted && f['subject'].errors ? 'true' : 'false'"
+              [attr.aria-describedby]="isSubmitted && f['subject'].errors ? 'subject-error' : null">
+            <div class="error-message" *ngIf="isSubmitted && f['subject'].errors" id="subject-error">
+              <small *ngIf="f['subject'].errors?.['required']">{{ t.subjectReq }}</small>
+              <small *ngIf="f['subject'].errors?.['minlength']">{{ t.subjectMin }}</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">{{ t.messageLbl }}</label>
+            <textarea
+              id="message"
+              name="message"
+              formControlName="message"
+              [placeholder]="t.messagePh"
+              rows="5"
+              [class.error]="isSubmitted && f['message'].errors"
+              [attr.aria-invalid]="isSubmitted && f['message'].errors ? 'true' : 'false'"
+              [attr.aria-describedby]="isSubmitted && f['message'].errors ? 'message-error' : null"></textarea>
+            <div class="error-message" *ngIf="isSubmitted && f['message'].errors" id="message-error">
+              <small *ngIf="f['message'].errors?.['required']">{{ t.messageReq }}</small>
+              <small *ngIf="f['message'].errors?.['minlength']">{{ t.messageMin }}</small>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" [disabled]="isLoading" [attr.aria-busy]="isLoading">
+            <span *ngIf="!isLoading">{{ t.send }}</span>
+            <span *ngIf="isLoading">{{ t.sending }}</span>
+          </button>
+        </form>
+      </ng-template>
+    </div>
   </div>
 </section>

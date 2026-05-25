@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
 
@@ -15,6 +15,7 @@ export class ContactComponent {
   isSubmitted = false;
   isLoading = false;
   submitSuccess = false;
+  submitError = false;
 
   langService = inject(LanguageService);
 
@@ -24,6 +25,7 @@ export class ContactComponent {
       email: ['', [Validators.required, Validators.email]],
       subject: ['', [Validators.required, Validators.minLength(3)]],
       message: ['', [Validators.required, Validators.minLength(10)]],
+      'bot-field': [''],
     });
   }
 
@@ -33,8 +35,14 @@ export class ContactComponent {
     const isEs = this.langService.lang() === 'es';
     return {
       title: isEs ? 'Contacto' : 'Contact',
-      subtitle: isEs ? '¿Tienes un proyecto en mente? Hablemos.' : 'Have a project in mind? Let\'s talk.',
-      linkedin: isEs ? 'También puedes encontrarme en LinkedIn:' : 'You can also find me on LinkedIn:',
+      subtitle: isEs
+        ? 'Si tenés un proyecto en mente, contactame y conversemos.'
+        : 'If you have a project in mind, get in touch and let\'s talk.',
+      linkedinTitle: 'LinkedIn',
+      linkedinCta: isEs ? 'Ver perfil' : 'View profile',
+      responseTitle: isEs ? 'Respuesta' : 'Response',
+      responseMeta: isEs ? 'Respondo a la brevedad.' : 'I reply as soon as possible.',
+      formTitle: isEs ? 'Enviame un mensaje' : 'Send me a message',
       nameLbl: isEs ? 'Nombre *' : 'Name *',
       namePh: isEs ? 'Tu nombre completo' : 'Your full name',
       nameReq: isEs ? 'El nombre es requerido' : 'Name is required',
@@ -53,21 +61,62 @@ export class ContactComponent {
       messageMin: isEs ? 'Mínimo 10 caracteres' : 'Minimum 10 characters',
       send: isEs ? 'Enviar mensaje' : 'Send message',
       sending: isEs ? 'Enviando...' : 'Sending...',
-      successMsg: isEs ? 'Mensaje enviado. Me pondré en contacto pronto.' : 'Message sent. I\'ll get back to you soon.',
+      successTitle: isEs ? 'Mensaje enviado correctamente' : 'Message sent successfully',
+      successMsg: isEs
+        ? 'Gracias por tu mensaje. Ya lo recibí y voy a revisarlo a la brevedad.'
+        : 'Thanks for reaching out. Your message has been received and I will review it shortly.',
+      successAction: isEs ? 'Enviar otro mensaje' : 'Send another message',
+      errorMsg: isEs ? 'Hubo un problema al enviar el mensaje. Intenta nuevamente.' : 'There was a problem sending your message. Please try again.',
+      honeypot: isEs ? 'No completar este campo' : 'Do not fill out this field',
     };
   }
 
-  onSubmit(): void {
+  private encode(data: Record<string, string>): string {
+    return new URLSearchParams(data).toString();
+  }
+
+  resetFormState(): void {
+    this.contactForm.reset();
+    this.isSubmitted = false;
+    this.isLoading = false;
+    this.submitSuccess = false;
+    this.submitError = false;
+  }
+
+  async onSubmit(): Promise<void> {
     this.isSubmitted = true;
-    if (this.contactForm.valid) {
-      this.isLoading = true;
-      setTimeout(() => {
-        this.contactForm.reset();
-        this.isSubmitted = false;
-        this.isLoading = false;
-        this.submitSuccess = true;
-        setTimeout(() => (this.submitSuccess = false), 4000);
-      }, 800);
+    this.submitError = false;
+
+    if (this.contactForm.invalid) {
+      return;
+    }
+
+    this.isLoading = true;
+
+    const { name, email, subject, message, ['bot-field']: botField } = this.contactForm.getRawValue();
+    const payload = {
+      'form-name': 'contact',
+      'bot-field': botField ?? '',
+      name: name ?? '',
+      email: email ?? '',
+      subject: subject ?? '',
+      message: message ?? '',
+    };
+
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: this.encode(payload),
+      });
+
+      this.contactForm.reset();
+      this.isSubmitted = false;
+      this.submitSuccess = true;
+    } catch {
+      this.submitError = true;
+    } finally {
+      this.isLoading = false;
     }
   }
 }

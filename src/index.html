@@ -25,6 +25,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
 </head>
 <body>
+  <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name">
+    <input type="email" name="email">
+    <input type="text" name="subject">
+    <textarea name="message"></textarea>
+    <input type="text" name="bot-field">
+  </form>
+
   <app-root></app-root>
 </body>
 </html>
